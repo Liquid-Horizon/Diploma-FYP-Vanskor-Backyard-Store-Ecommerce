@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+
+<head><title>Lab 10</title>
+</head>
+
+<body>
+
+<h3><u>ASTRO BILL STATEMENT</u></h3>
+
+	<form name="subscribefrm" method="post" action="" >
+	
+		<p>Additional Channels : 
+			<br><input type="checkbox" name="channel[]" value="Sports">Sports
+			<br><input type="checkbox" name="channel[]" value="Movie">Movie
+			<br><input type="checkbox" name="channel[]" value="Kids">Kids 
+		</p>
+		
+		<p>
+			Bill Type:
+			<input type="radio" name="billtype" value="Email" /> Email
+			<input type="radio" name="billtype" value="Post" /> Post
+		</p>
+	
+		<p>	<input type="submit" name="billbtn" value="Send" ></p>
+	
+	</form>
+
+</body>
+</html>
+
+<?php 
+	if (isset($_POST["billtype"]))
+	{
+		if(!empty($_POST["channel"]))
+		{	
+			$billType = $_POST["billtype"];
+			if($billType == "Post")
+			{
+				$extra = 3;
+			}
+			else
+			{
+				$extra = 0;
+			}
+			
+			$channelType = array();
+			$package = array();
+			$i = 0;
+			$totalCost = 0;
+			foreach($_POST["channel"] as $j)
+			{
+				$channelType[$i] = $j;
+								
+				switch($channelType[$i])
+				{
+					case "Sports":
+						$package[$i] = "</br>Sports (RM25.00)";
+						$cost = 25;
+						$totalCost += $cost;
+					break;
+					case "Movie":
+						$package[$i] = "</br>Movie (RM40.00)";
+						$cost = 40;
+						$totalCost += $cost;
+					break;
+					case "Kids":
+						$package[$i] = "</br>Sports (RM16.00)";
+						$cost = 16;
+						$totalCost += $cost;
+					break;
+				}	
+				
+				$i++;
+			}			
+			
+			$totalCost += $extra;
+			$sst = $totalCost * 0.06;
+			$netBill = $totalCost + $sst; 
+			display($channelType, $package, $extra, $totalCost, $sst, $netBill);
+		}
+	}
+	
+	function display($channelType, $package, $extra, $totalCost, $sst, $netBill)
+	{
+		echo "Your subscription :"; 
+		foreach($package as $a) 
+		{
+			echo "$a";
+		};
+			
+		echo "</br></br>Bill Cost : RM".number_format($extra, 2);
+		echo "</br>Total : RM".number_format($totalCost, 2);
+		echo "</br>SST : RM".number_format($sst, 2);
+		echo "</br>Bill : RM".number_format($netBill, 2);
+	}
+?>
